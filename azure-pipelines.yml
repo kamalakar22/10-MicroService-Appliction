@@ -24,6 +24,7 @@ stages:
               tags: |
                 $(tag)
       - job: 'adservicedeploy'
+        dependsOn: Buildadservice
         steps:
           - task: Docker@2
             inputs:
