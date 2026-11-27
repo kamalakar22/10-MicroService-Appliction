@@ -18,7 +18,7 @@ stages:
           - task: Docker@2
             inputs:
               command: build
-              repository: devopsacr/adservice
+              repository: devopsaks.azurecr.io/adservice
               Dockerfile: src/adservice/Dockerfile
               buildContext: src/adservice
               tags: |
