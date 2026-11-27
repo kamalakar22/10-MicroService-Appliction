@@ -18,9 +18,16 @@ stages:
           - task: Docker@2
             inputs:
               command: build
-              repository: devopsaks.azurecr.io/adservice
+              repository: gkamalakar06/adservice
               Dockerfile: src/adservice/Dockerfile
               buildContext: src/adservice
               tags: |
                 $(tag)
-
+      - job: 'adservicedeploy'
+        steps:
+          - task: Docker@2
+            inputs:
+              containerRegistry: dockerhost
+              repository: gkamalakar06/adservice
+              tags: |
+                $(tag)
